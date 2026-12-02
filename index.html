@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бензин Алматы — где заправиться дешевле</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <nav class="nav">
+      <span class="logo">Бензин Алматы</span>
+      <a class="nav-link" href="#prices">Цены</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1>Заправляйтесь там, где дешевле</h1>
+        <p class="lead">Сравниваем цены на АИ-92, АИ-95, дизель и газ на АЗС Алматы. Выбираете топливо и сразу видите самую низкую цену и адрес станции.</p>
+        <a class="cta" href="#prices">Начать</a>
+        <p class="hero-small">Бесплатно, без регистрации. Цены обновляются каждые 5 минут.</p>
+      </div>
+
+      <!-- Стела АЗС с живыми минимальными ценами -->
+      <div class="pylon" aria-label="Минимальные цены сейчас">
+        <div class="pylon-head">Сейчас дешевле всего</div>
+        <ul class="pylon-rows" id="pylon-rows"></ul>
+        <div class="pylon-pole"></div>
+      </div>
+    </div>
+
+    <!-- Силуэт гор над городом -->
+    <svg class="mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#22405f" d="M0 220V120l120-60 90 50 140-90 130 80 110-40 160 70 150-100 140 90 120-50 170 70V220z"/>
+      <path fill="#162c44" d="M0 220V160l160-50 120 40 180-70 140 60 200-40 160 50 180-60 140 50 150-30V220z"/>
+      <path fill="#eef1f4" d="M0 220V200l200-30 180 20 220-25 200 25 220-20 220 25V220z"/>
+    </svg>
+  </section>
+
+  <!-- Зачем это нужно -->
+  <section class="why">
+    <div class="wrap">
+      <h2>Зачем это нужно</h2>
+      <p class="why-lead">Разница между АЗС на одном и том же бензине достигает нескольких тенге на литр. На полном баке это ощутимая сумма, а искать цены по сайтам каждый раз долго.</p>
+
+      <div class="steps">
+        <article class="step">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="12" y="8" width="26" height="48" rx="3"/>
+            <rect x="17" y="14" width="16" height="12" rx="1"/>
+            <path d="M38 24h6a4 4 0 0 1 4 4v16a3 3 0 0 0 6 0V22l-6-6"/>
+            <path d="M8 56h34"/>
+          </svg>
+          <h3>Выберите топливо</h3>
+          <p>АИ-92, АИ-95, дизель или газ. Страница сразу перестроится под ваш выбор.</p>
+        </article>
+        <article class="step">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 18h30M10 32h22M10 46h14"/>
+            <path d="M46 14v34m0 0-8-8m8 8 8-8"/>
+          </svg>
+          <h3>Смотрите по порядку цен</h3>
+          <p>АЗС выстроены от самой дешёвой к самой дорогой, разница показана в тенге.</p>
+        </article>
+        <article class="step">
+          <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 58S12 38 12 24a20 20 0 0 1 40 0c0 14-20 34-20 34z"/>
+            <circle cx="32" cy="24" r="7"/>
+          </svg>
+          <h3>Езжайте по адресу</h3>
+          <p>У каждой станции указаны сеть, адрес и время последнего обновления цены.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Приложение: цены -->
+  <section class="app" id="prices">
+    <div class="wrap">
+      <div class="board">
+        <button class="refresh" id="refresh" type="button" data-tip="Обновить" aria-label="Обновить цены">
+          <svg class="refresh-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <path d="M21 3v6h-6"/>
+          </svg>
+          <span class="refresh-timer" id="timer">05:00</span>
+        </button>
+
+        <p class="board-title">Самая низкая цена в Алматы</p>
+        <div class="board-price" id="best-price" aria-live="polite">—</div>
+        <p class="board-station" id="best-station">Выберите топливо</p>
+        <p class="board-updated" id="updated"></p>
+      </div>
+
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <ul class="list" id="list"></ul>
+
+      <p class="note">Цены условные, для теста. Замените массив <code>stations</code> в index.html на реальные данные.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Бензин Алматы</span>
+    <a href="#top-hero" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Наверх</a>
+  </footer>
+
+  <script>
+    // Данные об АЗС: цена в тенге за литр, дата обновления
+    const stations = [
+      { brand: "Sinooil",   address: "ул. Рыскулова, 10", updated: "2026-12-02", prices: { "АИ-92": 200, "АИ-95": 240, "Газ": 110 } },
+      { brand: "Helios",    address: "пр. Аль-Фараби, 1", updated: "2026-12-02", prices: { "АИ-92": 205, "АИ-95": 245, "ДТ": 290 } },
+      { brand: "Petrol",    address: "пр. Райымбека, 5",  updated: "2026-12-01", prices: { "АИ-92": 208, "АИ-95": 250, "ДТ": 285, "Газ": 105 } },
+      { brand: "Qazaq Oil", address: "ул. Толе би, 120",  updated: "2026-12-01", prices: { "АИ-92": 203, "АИ-95": 243, "ДТ": 288 } },
+      { brand: "Gazprom",   address: "пр. Абая, 150",     updated: "2026-11-30", prices: { "АИ-95": 252, "ДТ": 292 } }
+    ];
+
+    const fuels = ["АИ-92", "АИ-95", "ДТ", "Газ"];
+    let current = "АИ-92";
+
+    const tabsEl = document.getElementById("tabs");
+    const listEl = document.getElementById("list");
+
+    // Минимальная цена по каждому виду топлива для стелы
+    function renderPylon() {
+      const el = document.getElementById("pylon-rows");
+      el.innerHTML = "";
+      fuels.forEach(function (fuel) {
+        const prices = stations
+          .filter(function (s) { return s.prices[fuel] !== undefined; })
+          .map(function (s) { return s.prices[fuel]; });
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="pylon-fuel">' + fuel + '</span><span class="pylon-price">' +
+          (prices.length ? Math.min.apply(null, prices) : "—") + '</span>';
+        el.appendChild(li);
+      });
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      fuels.forEach(function (fuel) {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (fuel === current ? " active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", fuel === current);
+        btn.textContent = fuel;
+        btn.addEventListener("click", function () {
+          current = fuel;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function render() {
+      renderTabs();
+      renderPylon();
+
+      // Фильтр по топливу и сортировка от дешёвых к дорогим
+      const rows = stations
+        .filter(function (s) { return s.prices[current] !== undefined; })
+        .sort(function (a, b) { return a.prices[current] - b.prices[current]; });
+
+      const bestPrice = document.getElementById("best-price");
+      const bestStation = document.getElementById("best-station");
+
+      if (rows.length === 0) {
+        bestPrice.textContent = "—";
+        bestStation.textContent = "Нет данных по " + current;
+        listEl.innerHTML = '<li class="empty">Нет АЗС с ' + current + '. Выберите другое топливо.</li>';
+        return;
+      }
+
+      bestPrice.textContent = rows[0].prices[current] + " ₸";
+      bestStation.textContent = rows[0].brand + ", " + rows[0].address;
+
+      listEl.innerHTML = "";
+      rows.forEach(function (s, i) {
+        const diff = s.prices[current] - rows[0].prices[current];
+        const li = document.createElement("li");
+        li.className = "item" + (i === 0 ? " cheapest" : "");
+        li.innerHTML =
+          '<div class="info">' +
+            '<span class="brand">' + s.brand + '</span>' +
+            '<span class="addr">' + s.address + '</span>' +
+            '<span class="upd">Обновлено ' + s.updated + '</span>' +
+          '</div>' +
+          '<div class="price">' + s.prices[current] + ' ₸' +
+            '<span class="diff">' + (diff === 0 ? "самая низкая" : "+" + diff + " ₸") + '</span>' +
+          '</div>';
+        listEl.appendChild(li);
+      });
+    }
+
+    // Автообновление: каждые 5 минут и по нажатию кнопки
+    const REFRESH_SECONDS = 5 * 60;
+    let secondsLeft = REFRESH_SECONDS;
+
+    const refreshBtn = document.getElementById("refresh");
+    const timerEl = document.getElementById("timer");
+    const updatedEl = document.getElementById("updated");
+
+    function formatTime(total) {
+      const m = String(Math.floor(total / 60)).padStart(2, "0");
+      const s = String(total % 60).padStart(2, "0");
+      return m + ":" + s;
+    }
+
+    function refreshPrices() {
+      // Здесь будет запрос реальных цен (fetch к серверу или парсеру).
+      // Пока данные берутся из массива stations.
+      render();
+
+      const now = new Date();
+      updatedEl.textContent = "Обновлено в " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+
+      secondsLeft = REFRESH_SECONDS;
+      timerEl.textContent = formatTime(secondsLeft);
+
+      // Короткая анимация иконки при обновлении
+      refreshBtn.classList.remove("spin");
+      void refreshBtn.offsetWidth;
+      refreshBtn.classList.add("spin");
+    }
+
+    refreshBtn.addEventListener("click", refreshPrices);
+
+    setInterval(function () {
+      secondsLeft -= 1;
+      if (secondsLeft <= 0) {
+        refreshPrices();
+      } else {
+        timerEl.textContent = formatTime(secondsLeft);
+      }
+    }, 1000);
+
+    refreshPrices();
+  </script>
+</body>
+</html>

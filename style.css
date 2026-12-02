@@ -1,0 +1,363 @@
+:root {
+  --night: #0f2238;
+  --night-2: #162c44;
+  --paper: #eef1f4;
+  --card: #ffffff;
+  --ink: #14202b;
+  --muted: #5d6b78;
+  --line: #cfd6dc;
+  --amber: #ffb020;
+  --amber-dark: #e89a00;
+  --good: #1f7a4d;
+  --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; }
+
+/* ---------- Главный экран ---------- */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, var(--night) 0%, #1b3a5c 100%);
+  color: #fff;
+  padding: 20px 24px 0;
+  overflow: hidden;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.nav-link { color: #fff; text-decoration: none; font-weight: 500; }
+.nav-link:hover { color: var(--amber); }
+
+.hero-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 0 230px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 5.6rem);
+  font-weight: 700;
+  max-width: 11ch;
+}
+
+.lead {
+  margin: 20px 0 28px;
+  max-width: 46ch;
+  font-size: 1.1rem;
+  color: #c9d4de;
+}
+
+.cta {
+  display: inline-block;
+  padding: 16px 44px;
+  background: var(--amber);
+  color: var(--night);
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.cta:hover { background: var(--amber-dark); transform: translateY(-2px); }
+
+.cta:focus-visible,
+.nav-link:focus-visible,
+.tab:focus-visible,
+.refresh:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.hero-small { margin: 14px 0 0; color: #94a7b9; font-size: 0.9rem; }
+
+/* Стела АЗС */
+.pylon {
+  justify-self: center;
+  width: min(300px, 100%);
+  position: relative;
+}
+
+.pylon-head {
+  background: var(--amber);
+  color: var(--night);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 12px 12px 0 0;
+}
+
+.pylon-rows {
+  list-style: none;
+  margin: 0;
+  padding: 8px 18px;
+  background: #0a1117;
+  border: 3px solid var(--amber);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.pylon-rows li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid #25313c;
+}
+
+.pylon-rows li:last-child { border-bottom: 0; }
+
+.pylon-fuel { font-family: var(--display); font-size: 1.5rem; color: #fff; }
+
+.pylon-price {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.pylon-pole {
+  width: 22px;
+  height: 90px;
+  margin: 0 auto;
+  background: #2b3b4b;
+}
+
+.mountains {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 220px;
+  z-index: 1;
+}
+
+/* ---------- Зачем это нужно ---------- */
+.why { padding: 24px 0 72px; }
+
+.why h2 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+
+.why-lead { max-width: 60ch; margin: 14px 0 36px; color: var(--muted); font-size: 1.1rem; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: var(--card);
+  padding: 24px 22px;
+  border-radius: 16px;
+  border-top: 5px solid var(--amber);
+}
+
+.step svg { color: var(--night-2); }
+.step h3 { font-size: 1.7rem; margin: 14px 0 8px; }
+.step p { margin: 0; color: var(--muted); }
+
+/* ---------- Цены ---------- */
+.app {
+  background: var(--card);
+  padding: 56px 0 72px;
+  scroll-margin-top: 0;
+}
+
+.board {
+  position: relative;
+  background: #0a1117;
+  color: #fff;
+  padding: 44px 20px 28px;
+  text-align: center;
+  border-radius: 16px;
+  border-bottom: 6px solid var(--amber);
+  margin-bottom: 24px;
+}
+
+.board-title { margin: 0; color: #aeb8c1; }
+
+.board-price {
+  margin: 6px 0;
+  font-family: var(--display);
+  font-size: clamp(4.5rem, 20vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.board-station { margin: 0; font-size: 1.1rem; }
+.board-updated { margin: 8px 0 0; color: #8995a1; font-size: 0.85rem; }
+
+/* Кнопка обновления со счётчиком */
+.refresh {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--amber);
+  border: 2px solid var(--amber);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.refresh:hover { background: rgba(255, 176, 32, 0.15); }
+
+.refresh::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  padding: 6px 10px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.refresh:hover::after,
+.refresh:focus-visible::after { opacity: 1; }
+
+.refresh.spin .refresh-icon { animation: spin 0.6s ease; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Выбор топлива */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.tab {
+  flex: 1 1 0;
+  min-width: 70px;
+  padding: 12px 8px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab:hover { background: #dbe1e6; }
+.tab.active { background: var(--ink); color: #fff; }
+.tab:focus-visible { outline-color: var(--amber); }
+
+/* Список АЗС */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: var(--paper);
+  border-left: 6px solid var(--line);
+  border-radius: 10px;
+}
+
+.item.cheapest { border-left-color: var(--good); background: #e6f6ed; }
+
+.info { display: flex; flex-direction: column; min-width: 0; }
+.brand { font-weight: 700; font-size: 1.1rem; }
+.upd { color: var(--muted); font-size: 0.85rem; }
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.diff { font-family: var(--body); font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.cheapest .diff { color: var(--good); font-weight: 700; }
+
+.empty { padding: 24px; background: var(--paper); border-radius: 10px; color: var(--muted); }
+.note { margin-top: 24px; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Подвал ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px;
+  background: var(--night);
+  color: #94a7b9;
+}
+
+.footer a { color: var(--amber); text-decoration: none; }
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 820px) {
+  .hero-grid { grid-template-columns: 1fr; padding: 36px 0 190px; }
+  .steps { grid-template-columns: 1fr; }
+  .mountains { height: 150px; }
+}
+
+@media (max-width: 420px) {
+  .item { padding: 12px; }
+  .price { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .refresh.spin .refresh-icon { animation: none; }
+  .cta { transition: none; }
+}
